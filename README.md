@@ -4,7 +4,7 @@ Nix / Home Manager で zsh の設定と CLI ツールをまとめて管理する
 
 - プロンプト: Powerlevel10k
 - zsh プラグイン管理: sheldon
-- 導入されるツール: `devbox`, `direnv`, `gh`, `codex`, OpenSpec, `sheldon`, `jq`
+- 導入されるツール: `devbox`, `direnv`, `gh`, `codex`, OpenSpec, `sheldon`, `jq`, `ripgrep`, `tmux`
 
 ## 必要なもの
 
