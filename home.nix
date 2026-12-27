@@ -30,6 +30,8 @@ in
 
     # Utility
     jq
+    ripgrep
+    tmux
   ];
 
   home.file = {
