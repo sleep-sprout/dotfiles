@@ -64,7 +64,7 @@ bash ./install.sh
 
 間が空くほど一度に入る変更が増えるので、月1回くらいを目安に更新します。
 
-1. `nix flake update` を実行する（`nix flake update nixpkgs home-manager` のように絞ることもできます）
+1. `nix flake update` を実行する（`nix flake update nixpkgs home-manager` のように絞ることもできます。その場合、`openspec` と `nix-claude-code` は更新されません）
 2. `flake.lock` の差分を確認する
 3. 適用前にビルドして、評価時の警告（Home Manager の非推奨オプションや版の不一致など）が出ていないか確認する
 
@@ -74,11 +74,17 @@ bash ./install.sh
 
    `--no-eval-cache` を付けないと、同じ内容で2回目以降に実行したときに警告が表示されません。
 
-4. `bash ./install.sh` を実行する。Home Manager の変更点は `home-manager news` で確認できます
+   Home Manager の変更点は、適用前に次のコマンドで確認できます（この構成では `--flake` の指定が必要です）。
+
+   ```sh
+   home-manager news --flake "path:.#default"
+   ```
+
+4. `bash ./install.sh` を実行する
 
 うまく動かなくなったときは、`flake.lock` を戻して適用し直します（更新をコミットしたあとなら、そのコミットを revert します）。
 
 ```sh
-git checkout flake.lock
+git restore --source=HEAD --staged --worktree flake.lock
 bash ./install.sh
 ```
