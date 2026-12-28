@@ -28,7 +28,7 @@ bash ./install.sh
 - 設定はリポジトリへのリンクなので、リポジトリは消さずに残してください。移動した場合は移動先で `install.sh` を再実行します。
 - `private.nix`（ユーザー名）と `.dotfiles-path` は自動生成されるローカル用ファイルで、Git の管理対象外です。
 - zsh のインストールやログインシェルの変更は別途行ってください。
-- 設定の更新も同じく `bash ./install.sh` で行います。2回目以降は導入済みの `home-manager`（`flake.lock` で固定された版）が使われます。
+- 設定の更新も同じく `bash ./install.sh` で行います。初回も2回目以降も、`flake.lock` で固定された版の `home-manager` が使われます。
 
 ## ファイル構成
 
@@ -60,6 +60,25 @@ bash ./install.sh
 
 ### 依存関係を更新する
 
-1. `nix flake update` を実行する
+`nixpkgs` は `nixpkgs-unstable`、Home Manager は `master` を追っています。この2つは組み合わせて使う前提のもので、片方だけ安定版（`release-YY.MM` など）にすると版が合わなくなります。`flake.lock` で固定しているので、更新しない限り内容は変わりません。
+
+間が空くほど一度に入る変更が増えるので、月1回くらいを目安に更新します。
+
+1. `nix flake update` を実行する（`nix flake update nixpkgs home-manager` のように絞ることもできます）
 2. `flake.lock` の差分を確認する
-3. `bash ./install.sh` を実行する
+3. 適用前にビルドして、評価時の警告（Home Manager の非推奨オプションや版の不一致など）が出ていないか確認する
+
+   ```sh
+   nix build "path:.#homeConfigurations.default.activationPackage" --no-link --no-eval-cache
+   ```
+
+   `--no-eval-cache` を付けないと、同じ内容で2回目以降に実行したときに警告が表示されません。
+
+4. `bash ./install.sh` を実行する。Home Manager の変更点は `home-manager news` で確認できます
+
+うまく動かなくなったときは、`flake.lock` を戻して適用し直します（更新をコミットしたあとなら、そのコミットを revert します）。
+
+```sh
+git checkout flake.lock
+bash ./install.sh
+```
