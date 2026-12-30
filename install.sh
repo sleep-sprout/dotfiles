@@ -42,11 +42,7 @@ hm_args=(
   --flake "path:${DOTFILES_DIR}#default"
 )
 
-# 導入済みなら flake.lock で固定されたバージョンを使い、初回のみ nix run を使う
-if command -v home-manager >/dev/null 2>&1; then
-  home-manager "${hm_args[@]}"
-else
-  nix run home-manager/master -- "${hm_args[@]}"
-fi
+# 初回も2回目以降も flake.lock で固定された版の home-manager を使う
+nix run "path:${DOTFILES_DIR}#home-manager" -- "${hm_args[@]}"
 
 log "Setup completed."

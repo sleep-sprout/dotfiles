@@ -29,6 +29,9 @@
       };
     in
     {
+      # install.sh から flake.lock で固定された版の home-manager CLI を使うため
+      packages.${system}.home-manager = home-manager.packages.${system}.default;
+
       homeConfigurations.default = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
 
